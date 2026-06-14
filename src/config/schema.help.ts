@@ -882,6 +882,42 @@ export const FIELD_HELP: Record<string, string> = {
     "Optional account selector for multi-account channel setups when plugin approvals must route through a specific account context.",
   "approvals.plugin.targets[].threadId":
     "Optional thread/topic target for channels that support threaded delivery of forwarded plugin approvals.",
+  "approvals.stepUp":
+    "Step-up approval policy for high-risk chat-originated actions. Enable this to require an extra authenticator-app proof before protected commands proceed.",
+  "approvals.stepUp.enabled":
+    "Enables step-up policy evaluation. Keep disabled until a TOTP factor is enrolled with `openclaw step-up totp enroll`.",
+  "approvals.stepUp.mode":
+    'Use "audit" to record what would require step-up, or "enforce" to block protected actions until a valid step-up approval is provided.',
+  "approvals.stepUp.method":
+    'Use "totp" for the MVP step-up method, using authenticator-app one-time codes stored in private local state.',
+  "approvals.stepUp.requireForRisk":
+    'Minimum request risk that requires step-up: "low", "medium", "high", or "critical". Use "high" for only sensitive actions or "medium" for a stricter policy.',
+  "approvals.stepUp.requireLocalConfirmationForCritical":
+    "Enable this when critical requests must require local confirmation rather than an IM-carried TOTP approval.",
+  "approvals.stepUp.challengeTtlSeconds":
+    "Maximum age in seconds for a step-up challenge before it expires. Keep short enough to limit replay windows.",
+  "approvals.stepUp.totp":
+    "Use these settings to tune TOTP verification behavior. Shared TOTP secrets are stored in private state files, not in this config object.",
+  "approvals.stepUp.totp.issuer":
+    "Use this issuer label in authenticator-app enrollment URIs. Default: OpenClaw. Keep it stable so enrolled factors remain easy to identify.",
+  "approvals.stepUp.totp.digits":
+    "Use 6 digits for generated TOTP codes. MVP supports the authenticator-standard value 6 for broad app compatibility.",
+  "approvals.stepUp.totp.periodSeconds":
+    "Use a 30-second TOTP period. MVP supports the authenticator-standard value 30 for broad app compatibility.",
+  "approvals.stepUp.totp.window":
+    "Number of adjacent TOTP periods accepted on either side of the current period for clock skew. Default: 1.",
+  "approvals.stepUp.rules":
+    "Use per-action step-up overrides to mark specific actions as higher risk, deny chat-originated execution, or require local confirmation.",
+  "approvals.stepUp.rules[].action":
+    'Use an action identifier matched by the step-up policy, for example "command.control" or a future gateway method id.',
+  "approvals.stepUp.rules[].risk":
+    'Risk override for the matched action: "low", "medium", "high", or "critical". Use this when an action needs a different threshold than its default classification.',
+  "approvals.stepUp.rules[].requireStepUp":
+    "Enable this when the matched action must require step-up even when its risk is below the global threshold.",
+  "approvals.stepUp.rules[].denyFromChat":
+    "Enable this when the matched action must be denied from chat-originated requests instead of allowing IM-carried step-up.",
+  "approvals.stepUp.rules[].requireLocalConfirmation":
+    "Enable this when the matched action must require local gateway-side confirmation rather than an IM-carried TOTP approval.",
   "tools.fs.workspaceOnly":
     "Restrict filesystem tools (read/write/edit/apply_patch) to the workspace directory (default: false).",
   "tools.sessions.visibility":

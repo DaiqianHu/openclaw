@@ -33,6 +33,11 @@ const coreCliCommandCatalog = defineCommandDescriptorCatalog([
     hasSubcommands: true,
   },
   {
+    name: "step-up",
+    description: "Manage step-up approval state",
+    hasSubcommands: true,
+  },
+  {
     name: "backup",
     description: "Create and verify local backup archives for OpenClaw state",
     hasSubcommands: true,

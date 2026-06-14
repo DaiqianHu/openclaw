@@ -3,6 +3,37 @@ import { describe, expect, it } from "vitest";
 import { validateConfigObject } from "./validation.js";
 
 describe("config schema regressions", () => {
+  it("accepts TOTP step-up approval policy", () => {
+    const res = validateConfigObject({
+      approvals: {
+        stepUp: {
+          enabled: true,
+          mode: "enforce",
+          method: "totp",
+          requireForRisk: "high",
+          requireLocalConfirmationForCritical: true,
+          challengeTtlSeconds: 120,
+          totp: {
+            issuer: "OpenClaw",
+            digits: 6,
+            periodSeconds: 30,
+            window: 1,
+          },
+          rules: [
+            {
+              action: "command.control",
+              risk: "high",
+              requireStepUp: true,
+              denyFromChat: false,
+            },
+          ],
+        },
+      },
+    });
+
+    expect(res.ok).toBe(true);
+  });
+
   it("accepts session write-lock acquire timeout", () => {
     const res = validateConfigObject({
       session: {
